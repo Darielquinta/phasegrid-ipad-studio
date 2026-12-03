@@ -80,9 +80,10 @@ struct Envelope:View {
     @State private var index:Int?
     var body:some View {
         let points=s.track.automation?[key] ?? [], tint=Color(channel:s.track.color)
+        let totalSteps = Double(s.song.steps)
         GeometryReader { geo in
             Canvas { ctx,size in
-                func loc(_ p:AutomationPoint)->CGPoint { CGPoint(x:Double(p.s)/Double(s.song.steps)*size.width,y:(1-p.v)*size.height) }
+                func loc(_ p:AutomationPoint)->CGPoint { CGPoint(x:Double(p.s)/totalSteps*size.width,y:(1-p.v)*size.height) }
                 var path=Path()
                 path.move(to:CGPoint(x:0,y:(1-(points.first?.v ?? 1))*size.height))
                 for p in points { path.addLine(to:loc(p)) }
