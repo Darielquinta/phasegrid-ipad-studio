@@ -8,7 +8,7 @@ app="build/DerivedData/Build/Products/Release-iphoneos/Phasegrid.app"
 exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")
 test -x "$app/$exe"
 test -s "$app/Resources/AfterHours.json"
-xcrun lipo -verify_arch arm64 "$app/$exe"
+xcrun lipo "$app/$exe" -verify_arch arm64
 xcrun vtool -show-build "$app/$exe" | grep -E 'platform +IOS$'
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
